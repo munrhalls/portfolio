@@ -12,14 +12,15 @@ const description = 'A high-end audio shop designed and built by Jan Pilik, from
     <p class="eyebrow">Jan Pilik · solo e-commerce project</p>
     <h1>Sanglogium</h1>
     <p class="lede">I designed and built a high-end audio shop, from catalogue to checkout.</p>
-    <div class="links">
-      <a href="https://www.sanglogium.com/">Visit the live shop</a>
-      <a href="https://github.com/munrhalls/sanglogium">View the source on GitHub</a>
-      <a href="#case-studies">Read the case studies</a>
+    <a class="cta" href="https://www.sanglogium.com/"><span>Visit the live shop</span><svg class="nd2" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="cc"><polygon points="5.8,6.7 12,0.5 23.5,12 12,23.5 5.8,17.3"/></clipPath><filter id="cb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation=".7"/></filter><mask id="cm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><rect x="6.8" y="9" width="10.6" height="6" rx="3" fill="#000" filter="url(#cb)"/></mask></defs><g class="kg" clip-path="url(#cc)" mask="url(#cm)" font-size="2.6" text-anchor="middle"><text y="1.8" opacity="0.3"><tspan x="8.2" dy="0">ナ</tspan><tspan x="8.2" dy="2.9">コ</tspan><tspan x="8.2" dy="2.9">ハ</tspan><tspan x="8.2" dy="2.9">レ</tspan><tspan x="8.2" dy="2.9">エ</tspan><tspan x="8.2" dy="2.9">オ</tspan><tspan x="8.2" dy="2.9">モ</tspan><tspan x="8.2" dy="2.9">キ</tspan></text><text y="1.8" opacity="0.55"><tspan x="10.4" dy="0">ネ</tspan><tspan x="10.4" dy="2.9">ヨ</tspan><tspan x="10.4" dy="2.9">エ</tspan><tspan x="10.4" dy="2.9">シ</tspan><tspan x="10.4" dy="2.9">キ</tspan><tspan x="10.4" dy="2.9">ク</tspan><tspan x="10.4" dy="2.9">ル</tspan><tspan x="10.4" dy="2.9">ス</tspan></text><text y="1.8" opacity="0.8"><tspan x="12.6" dy="0">ウ</tspan><tspan x="12.6" dy="2.9">カ</tspan><tspan x="12.6" dy="2.9">サ</tspan><tspan x="12.6" dy="2.9">セ</tspan><tspan x="12.6" dy="2.9">ヲ</tspan><tspan x="12.6" dy="2.9">ム</tspan><tspan x="12.6" dy="2.9">ヤ</tspan><tspan x="12.6" dy="2.9">ユ</tspan></text><text y="1.8" opacity="0.55"><tspan x="14.8" dy="0">ケ</tspan><tspan x="14.8" dy="2.9">ソ</tspan><tspan x="14.8" dy="2.9">タ</tspan><tspan x="14.8" dy="2.9">テ</tspan><tspan x="14.8" dy="2.9">ト</tspan><tspan x="14.8" dy="2.9">ヒ</tspan><tspan x="14.8" dy="2.9">フ</tspan><tspan x="14.8" dy="2.9">ヘ</tspan></text><text y="1.8" opacity="0.3"><tspan x="17.0" dy="0">ワ</tspan><tspan x="17.0" dy="2.9">ヌ</tspan><tspan x="17.0" dy="2.9">ノ</tspan><tspan x="17.0" dy="2.9">ミ</tspan><tspan x="17.0" dy="2.9">メ</tspan><tspan x="17.0" dy="2.9">リ</tspan><tspan x="17.0" dy="2.9">ロ</tspan><tspan x="17.0" dy="2.9">ン</tspan></text></g><polyline points="8,4.5 12,0.5 17.9,6.4"/><polyline points="20.3,8.8 23.5,12 17.2,18.3"/><polyline points="15.7,19.8 12,23.5 5.8,17.3"/><path d="M8.2 12H16M13.4 9.6L16 12L13.4 14.4"/></svg></a>
+    <div class="links hero-links">
+      <a href="https://github.com/munrhalls/sanglogium">Source on GitHub</a>
+      <a href="#case-studies">Case studies</a>
     </div>
 
     <section id="features" aria-labelledby="features-title">
-      <h2 id="features-title">Find a pair of headphones</h2>
+      <p class="eyebrow">Try them on the live shop</p>
+      <h2 id="features-title">Features</h2>
       <p>Look for the Sennheiser HD 800S among headphones and compatible accessories. The live catalogue changes, so results may differ.</p>
       <ol class="steps">
         <li>
@@ -53,3 +54,14 @@ const description = 'A high-end audio shop designed and built by Jan Pilik, from
     <p class="links"><a href="/story/">Read my story</a><a href="#features">Back to the product tour</a></p>
   </article>
 </PortfolioPage>
+
+<style>
+  #features > .eyebrow { margin: 3.5rem 0 .75rem; }
+  #features > h2 { margin-top: 0; }
+  .cta { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: 2rem; color: #e6b84f; font: 600 .85rem/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: filter .15s; }
+  .cta .nd2 { flex: none; width: 1.6rem; height: 1.6rem; margin: -.4rem 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: miter; }
+  .cta .nd2 * { vector-effect: non-scaling-stroke; }
+  .cta .nd2 .kg { fill: currentColor; stroke: none; opacity: .55; font-family: 'Geist Mono', monospace; }
+  .cta:hover, .cta:focus-visible { outline: 2px solid #e6b84f; outline-offset: 3px; filter: drop-shadow(0 0 .2rem rgba(230,184,79,.9)); }
+  .hero-links { margin-top: .75rem; }
+</style>
