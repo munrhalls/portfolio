@@ -1,0 +1,36 @@
+<article class="study" id="checkout">
+  <p class="eyebrow">Checkout · Case study</p>
+  <h3>One payment, two chances to create an order</h3>
+  <p>After payment, Stripe’s notification and the customer’s browser return can reach checkout together. If both lookups find no order, checking first alone cannot protect stock from being updated twice.</p>
+  <figure class="example" aria-label="Two payment arrival paths converge on one order operation">
+    <div class="race">
+      <span class="source stripe">Stripe notification</span><span class="source browser">Browser return</span>
+      <span class="arrow stripe-arrow" aria-hidden="true">↘</span><span class="arrow browser-arrow" aria-hidden="true">↙</span>
+      <strong>Create order + update stock</strong>
+    </div>
+    <figcaption>Both paths use the same payment identity.</figcaption>
+  </figure>
+  <p>The payment ID names the order, so both paths target the same record. Creating that order and updating stock happen in one Sanity transaction. Stock updates also check that the product revision has not changed since it was read.</p>
+  <p>The test pauses both requests before they write, then releases them together. It uses local stand-ins for Stripe and Sanity.</p>
+  <p class="note">Checkout is live. I’m still verifying the full flow against the real services.</p>
+  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/order/adapters/sanity/createOrderFromPayment.ts#L252-L319">Order and stock transaction</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/docs/features/checkout/proof-book.md#L134-L154">Concurrency and verification limits</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/tests/checkout/parity.test.ts#L118-L133">Collision test</a></p>
+</article>
+
+<style>
+  .race {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: clamp(0.25rem, 2vw, 0.65rem);
+    max-width: 280px;
+    align-items: center;
+    text-align: center;
+  }
+  .source { overflow-wrap: anywhere; }
+  .stripe { grid-column: 1; grid-row: 1; }
+  .browser { grid-column: 2; grid-row: 1; }
+  .stripe-arrow { grid-column: 1; grid-row: 2; }
+  .browser-arrow { grid-column: 2; grid-row: 2; }
+  .arrow { color: #b66a00; font-size: 1.35rem; line-height: 1; }
+  .race strong { grid-column: 1 / -1; grid-row: 3; }
+</style>

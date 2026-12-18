@@ -1,0 +1,80 @@
+---
+import '@fontsource/geist/400.css';
+import '@fontsource/geist/500.css';
+import '@fontsource/geist/600.css';
+import '@fontsource/geist-mono/500.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} · Jan Pilik</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="identity" href="/" aria-label="Jan Pilik, home"><span class="diamond" aria-hidden="true"></span>Jan Pilik</a>
+      <a class="email" href="mailto:jan@sanglogium.com">Email Jan</a>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="site-footer">
+      <a href="/">Home</a>
+      <a href="https://github.com/munrhalls">GitHub</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: dark; font-family: Geist, sans-serif; background: #14120f; color: #ece6da; font-synthesis: none; text-rendering: optimizeLegibility; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body { margin: 0; min-width: 280px; min-height: 100vh; background: #14120f; color: #ece6da; font-size: 1rem; line-height: 1.7; }
+  a { color: #e6b84f; text-decoration-thickness: .08em; text-underline-offset: .22em; }
+  a:hover { color: #f3d58c; }
+  a:focus-visible { outline: 2px solid #e6b84f; outline-offset: 4px; border-radius: 2px; }
+  .skip-link { position: absolute; z-index: 2; top: .75rem; left: .75rem; padding: .5rem .75rem; color: #14120f; background: #e6b84f; transform: translateY(-180%); }
+  .skip-link:focus { transform: none; }
+  .site-header, .site-footer { width: min(100% - 3rem, 72rem); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; }
+  .site-header { min-height: 5.5rem; border-bottom: 1px solid #39332a; }
+  .identity { display: inline-flex; gap: .7rem; align-items: center; color: #ece6da; font-weight: 600; text-decoration: none; }
+  .diamond { width: .68rem; height: .68rem; border: 1px solid #e6b84f; transform: rotate(45deg); }
+  .email, .site-footer a { padding: .55rem 0; font-size: .95rem; }
+  main { width: min(100% - 3rem, 46rem); min-height: 65vh; margin: 0 auto; padding: clamp(3rem, 9vw, 7rem) 0; }
+  h1, h2, h3 { color: #ece6da; line-height: 1.16; letter-spacing: -.035em; text-wrap: balance; }
+  h1 { margin: 0 0 1.5rem; font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 600; }
+  h2 { margin: 3.5rem 0 1rem; font-size: clamp(1.7rem, 4.5vw, 2.45rem); font-weight: 500; scroll-margin-top: 2rem; }
+  h3 { margin: 2rem 0 .65rem; font-size: 1.3rem; font-weight: 500; scroll-margin-top: 2rem; }
+  p { max-width: 68ch; margin: 0 0 1.25rem; color: #d3ccbf; }
+  strong { color: #f1ebdf; font-weight: 600; }
+  code { color: #e6b84f; font-family: 'Geist Mono', monospace; font-size: .9em; }
+  figure { margin: 2.5rem 0; }
+  figcaption, small { color: #a89f92; font-size: .9rem; }
+  article, section { scroll-margin-top: 2rem; }
+  .eyebrow { display: block; margin: 0 0 1rem; color: #e6b84f; font-family: 'Geist Mono', monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .lede { max-width: 58ch; color: #d3ccbf; font-size: clamp(1.15rem, 2.5vw, 1.4rem); line-height: 1.6; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 2rem 0; }
+  .links a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .note { margin: 2rem 0; padding: .15rem 0 .15rem 1.25rem; border-left: 2px solid #ba943e; color: #c6bdaf; }
+  .steps { display: grid; gap: 1.5rem; margin: 2rem 0; padding: 0; list-style: none; counter-reset: tour; }
+  .steps li { counter-increment: tour; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1rem; }
+  .steps li::before { content: counter(tour, decimal-leading-zero); padding-top: .15rem; color: #e6b84f; font: 500 .85rem 'Geist Mono', monospace; }
+  .steps h2, .steps h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
+  .steps p { margin: 0; }
+  .steps a { color: #ece6da; text-decoration-color: #ba943e; }
+  .study { margin: 4rem 0; padding-top: 2rem; border-top: 1px solid #39332a; }
+  .example { padding: clamp(1rem, 4vw, 2rem); border: 1px solid #39332a; background: #1c1915; }
+  .example code { color: #f0c967; }
+  .example figcaption { margin-top: 1rem; }
+  .site-footer { min-height: 5rem; border-top: 1px solid #39332a; }
+  @media (max-width: 420px) { .site-header, .site-footer { width: calc(100% - 2rem); } main { width: calc(100% - 2rem); } }
+</style>

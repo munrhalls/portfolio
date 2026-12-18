@@ -1,0 +1,20 @@
+<article class="study" id="search">
+  <p class="eyebrow">Search · Case study</p>
+  <h3>When ear pads outrank headphones</h3>
+  <p>A shopper typing HD800S might want the headphones or a replacement part. I need to find both and decide which comes first.</p>
+  <figure class="example">
+    <ol>
+      <li><strong>Dekoni ear pads for … <code>HD800S</code></strong></li>
+      <li><strong>Sennheiser <code>HD 800S</code> headphones</strong></li>
+    </ol>
+    <figcaption>Observed 18 December 2026 · query HD800S · live results can change</figcaption>
+  </figure>
+  <p>I use one scorer for suggestions and full results. A word starting with “amp” scores above “amp” inside “Campfire”. Removing spaces helps with model numbers, and accessory names can contain the full model too. Category preference breaks close ties but cannot overcome a stronger match tier. I can’t tell which rule produced this live result.</p>
+  <p>R6 tests spacing variations of full product names to see whether they find the same product.</p>
+  <div class="links">
+    <a href="https://www.sanglogium.com/search?q=HD800S">Try HD800S</a>
+    <a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/product-search/core/rules/searchScoring.ts#L84-L138">Ranking code</a>
+    <a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/tests/product-search/recall.test.ts#L1-L18">Search test cases</a>
+  </div>
+  <p class="note">Next check: model-only queries against compatible accessories.</p>
+</article>
