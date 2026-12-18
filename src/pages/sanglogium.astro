@@ -1,0 +1,55 @@
+---
+import PortfolioPage from '../layouts/PortfolioPage.astro';
+import SearchStudy from '../components/SearchStudy.astro';
+import PaymentStudy from '../components/PaymentStudy.astro';
+
+const title = 'Sanglogium';
+const description = 'A high-end audio shop designed and built by Jan Pilik, from catalogue to checkout.';
+---
+
+<PortfolioPage title={title} description={description}>
+  <article>
+    <p class="eyebrow">Jan Pilik · solo e-commerce project</p>
+    <h1>Sanglogium</h1>
+    <p class="lede">I designed and built a high-end audio shop, from catalogue to checkout.</p>
+    <div class="links">
+      <a href="https://www.sanglogium.com/">Visit the live shop</a>
+      <a href="https://github.com/munrhalls/sanglogium">View the source on GitHub</a>
+      <a href="#case-studies">Read the case studies</a>
+    </div>
+
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Follow a headphone from catalogue to basket</h2>
+      <p>Can you find Sennheiser HD 800S among accessories? The live catalogue changes, so results may differ.</p>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Start in the catalogue</h3>
+            <p><a href="https://www.sanglogium.com/products/headphones">Browse headphones</a> and note the accessories alongside them.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Compare search results</h3>
+            <p>Try <a href="https://www.sanglogium.com/search?q=HD800S">HD800S across the catalogue</a>, then <a href="https://www.sanglogium.com/search?q=HD800S&amp;cat=headphones">filter to headphones</a>.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Open the product and basket</h3>
+            <p>View the <a href="https://www.sanglogium.com/product/sennheiser-hd-800s-dynamic-open-back-headphones">Sennheiser HD 800S</a>, then <a href="https://www.sanglogium.com/basket">open the basket</a>. You can stop before checkout. No purchase is needed.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="case-studies" aria-labelledby="case-studies-title">
+      <h2 id="case-studies-title">Case studies</h2>
+      <p class="links"><a href="#checkout">Payment race</a><a href="#search">Search ranking</a></p>
+      <PaymentStudy />
+      <SearchStudy />
+    </section>
+
+    <p class="links"><a href="/story/">Read my story</a><a href="#features">Back to the product tour</a></p>
+  </article>
+</PortfolioPage>
