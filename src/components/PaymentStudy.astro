@@ -1,0 +1,28 @@
+<article class="study" id="checkout">
+  <p class="eyebrow">Case study</p>
+  <h3>When two payment signals arrive together</h3>
+  <p>After a successful payment, Stripe’s notification and the customer’s browser return can reach checkout at the same time. If each looks up the order before either has created it, both can find nothing. I want that race to produce one order and adjust stock once.</p>
+  <figure class="example" aria-label="Two payment arrival paths converge on one order operation">
+    <div class="race">
+      <span>Stripe notification</span><span class="arrow" aria-hidden="true">↘</span>
+      <span>Browser return</span><span class="arrow" aria-hidden="true">↗</span>
+      <strong>One order operation</strong>
+    </div>
+    <figcaption>Both paths use the same payment identity.</figcaption>
+  </figure>
+  <p>Here, one payment ID determines the order ID. Creating the order and changing stock share one Sanity transaction, and stock writes depend on the revision read. An attempted duplicate create can fail without a second stock deduction.</p>
+  <p>I exercise the race by holding both writes until both reads finish, using local stand-ins for Stripe and Sanity. <span class="note">Checkout is live. I’m still verifying the full flow against the real services.</span></p>
+  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/order/adapters/sanity/createOrderFromPayment.ts#L252-L319">Read the order and stock transaction</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/docs/features/checkout/proof-book.md#L134-L154">See the concurrency scenario and verification limits</a></p>
+</article>
+
+<style>
+  .race {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 0.65rem;
+    max-width: 280px;
+    align-items: center;
+  }
+  .race strong { grid-column: 1 / -1; }
+  .arrow { text-align: center; }
+</style>
