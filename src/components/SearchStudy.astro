@@ -1,0 +1,20 @@
+<article class="study" id="search">
+  <p class="eyebrow">Search · case study</p>
+  <h3>Why did ear pads outrank the headphones?</h3>
+  <p>On 18 December 2026, I searched the live Sanglogium store for “HD800S”. Dekoni replacement ear pads appeared ahead of Sennheiser HD 800S headphones. This is one sample of a live ranking, which can change.</p>
+  <figure class="example">
+    <ol>
+      <li><strong>Dekoni replacement ear pads</strong> <code>HD800S</code></li>
+      <li><strong>Sennheiser HD 800S headphones</strong> <code>HD800S</code></li>
+    </ol>
+    <figcaption>Observed order for HD800S · 18 December 2026</figcaption>
+  </figure>
+  <p>The query is a compact model string. Spacing can vary, and the same model string can appear in an accessory’s name as well as the headphone’s. The scorer is shared by suggestions and full results. It lowercases text and strips punctuation and spaces for comparison; word starts rank above matches inside a word. A small category bonus cannot override a stronger match tier. That describes the rules, but it does not establish which rule caused this ordering or whether a change would fix it.</p>
+  <p>My next check is to compare model-only queries across several headphones and their accessories, recording whether the intended device ranks first. That is distinct from R6, which asks whether spacing variants of product names put the intended item first.</p>
+  <div class="links">
+    <a href="https://www.sanglogium.com/search?q=HD800S">Repeat the HD800S search</a>
+    <a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/product-search/core/rules/searchScoring.ts#L84-L138">Read the search scoring rules</a>
+    <a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/tests/product-search/recall.test.ts#L1-L18">Read the R6 test questions</a>
+  </div>
+  <p class="note">A ranking observation is a prompt for investigation, not proof of a root cause.</p>
+</article>
