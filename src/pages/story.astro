@@ -1,0 +1,63 @@
+---
+import PortfolioPage from '../layouts/PortfolioPage.astro';
+---
+
+<PortfolioPage
+  title="Story and contact"
+  description="A little about Jan Pilik, the work behind Sanglogium, and ways to get in touch."
+>
+  <span class="eyebrow">Story</span>
+  <h1>I'm Jan Pilik. I design and build systems.</h1>
+  <p class="lede">For more than 20 months, I've been building Sanglogium on my own, from product discovery through order handling.</p>
+  <p>One payment reached the shop twice. Following that concrete failure shaped what I focus on now: system design and careful verification across the whole flow.</p>
+  <p class="links">
+    <a href="/sanglogium/">Explore Sanglogium</a>
+    <a href="/sanglogium/#checkout">Read about checkout</a>
+    <a href="https://github.com/munrhalls">GitHub</a>
+  </p>
+
+  <section class="study" aria-labelledby="journal-heading">
+    <h2 id="journal-heading">Learning Journal</h2>
+    <p>I'm building the Learning Journal as a place to publish technical decisions and lessons, including what I learn through reading and the tools I make for publishing.</p>
+    <p><a href="https://journal.munrhalls.com/">Visit the Learning Journal</a></p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p><a href="mailto:jan@sanglogium.com">jan@sanglogium.com</a></p>
+    <button class="copy-email" type="button" hidden>Copy email</button>
+    <p class="copy-status" role="status" aria-live="polite"></p>
+  </section>
+</PortfolioPage>
+
+<style>
+  .copy-email {
+    min-height: 2.75rem;
+    padding: .55rem .9rem;
+    border: 1px solid #625233;
+    border-radius: 2px;
+    background: #1c1915;
+    color: #e6b84f;
+    font: inherit;
+    cursor: pointer;
+  }
+  .copy-email:hover { background: #29241c; color: #f3d58c; }
+  .copy-email:focus-visible { outline: 2px solid #e6b84f; outline-offset: 4px; }
+  .copy-status { margin-top: .75rem; }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.copy-email');
+  const status = document.querySelector<HTMLElement>('.copy-status');
+  if (button && status && navigator.clipboard?.writeText) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('jan@sanglogium.com');
+        status.textContent = 'Email address copied.';
+      } catch {
+        status.textContent = 'Copy failed. Select the email address above to copy it manually.';
+      }
+    });
+  }
+</script>
