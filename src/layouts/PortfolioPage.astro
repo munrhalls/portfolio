@@ -24,7 +24,7 @@ const { title, description } = Astro.props;
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <a class="identity" href="/" aria-label="Jan Pilik, home"><span class="diamond" aria-hidden="true"></span>Jan Pilik</a>
-      <a class="email" href="mailto:jan@sanglogium.com">Email Jan</a>
+      <a class="contact" href="/story/#contact" aria-label="Contact Jan"><span class="t">CONTACT</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="7" y1="0" x2="16" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="rm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="url(#rg)"/></mask><clipPath id="rc"><polygon points="5.8,6.7 12,0.5 23.5,12 12,23.5 5.8,17.3"/></clipPath></defs><g clip-path="url(#rc)" mask="url(#rm)" font-size="2.6" class="cg" font-family="'Geist Mono',monospace" text-anchor="middle"><text y="1.8" opacity="0.55"><tspan x="5.2" dy="0">ナ</tspan><tspan x="5.2" dy="2.9">コ</tspan><tspan x="5.2" dy="2.9">ハ</tspan><tspan x="5.2" dy="2.9">レ</tspan><tspan x="5.2" dy="2.9">エ</tspan><tspan x="5.2" dy="2.9">オ</tspan><tspan x="5.2" dy="2.9">モ</tspan><tspan x="5.2" dy="2.9">キ</tspan></text><text y="1.8" opacity="0.3"><tspan x="7.9" dy="0">ネ</tspan><tspan x="7.9" dy="2.9">ヨ</tspan><tspan x="7.9" dy="2.9">エ</tspan><tspan x="7.9" dy="2.9">ム</tspan><tspan x="7.9" dy="2.9">セ</tspan><tspan x="7.9" dy="2.9">ウ</tspan><tspan x="7.9" dy="2.9">カ</tspan><tspan x="7.9" dy="2.9">フ</tspan></text><text y="1.8" opacity="0.7"><tspan x="10.6" dy="0">ヒ</tspan><tspan x="10.6" dy="2.9">オ</tspan><tspan x="10.6" dy="2.9">タ</tspan><tspan x="10.6" dy="2.9">カ</tspan><tspan x="10.6" dy="2.9">ヤ</tspan><tspan x="10.6" dy="2.9">フ</tspan><tspan x="10.6" dy="2.9">エ</tspan><tspan x="10.6" dy="2.9">ユ</tspan></text><text y="1.8" opacity="0.4"><tspan x="13.3" dy="0">ク</tspan><tspan x="13.3" dy="2.9">ソ</tspan><tspan x="13.3" dy="2.9">ル</tspan><tspan x="13.3" dy="2.9">ル</tspan><tspan x="13.3" dy="2.9">ヨ</tspan><tspan x="13.3" dy="2.9">エ</tspan><tspan x="13.3" dy="2.9">ユ</tspan><tspan x="13.3" dy="2.9">ヨ</tspan></text><text y="1.8" opacity="0.55"><tspan x="16.0" dy="0">ハ</tspan><tspan x="16.0" dy="2.9">エ</tspan><tspan x="16.0" dy="2.9">ソ</tspan><tspan x="16.0" dy="2.9">ウ</tspan><tspan x="16.0" dy="2.9">ヤ</tspan><tspan x="16.0" dy="2.9">ケ</tspan><tspan x="16.0" dy="2.9">テ</tspan><tspan x="16.0" dy="2.9">ヒ</tspan></text><text y="1.8" opacity="0.3"><tspan x="18.7" dy="0">コ</tspan><tspan x="18.7" dy="2.9">モ</tspan><tspan x="18.7" dy="2.9">ク</tspan><tspan x="18.7" dy="2.9">ユ</tspan><tspan x="18.7" dy="2.9">ト</tspan><tspan x="18.7" dy="2.9">ヤ</tspan><tspan x="18.7" dy="2.9">ワ</tspan><tspan x="18.7" dy="2.9">シ</tspan></text><text y="1.8" opacity="0.7"><tspan x="21.4" dy="0">キ</tspan><tspan x="21.4" dy="2.9">ヨ</tspan><tspan x="21.4" dy="2.9">ユ</tspan><tspan x="21.4" dy="2.9">ル</tspan><tspan x="21.4" dy="2.9">ス</tspan><tspan x="21.4" dy="2.9">ネ</tspan><tspan x="21.4" dy="2.9">キ</tspan><tspan x="21.4" dy="2.9">ヤ</tspan></text></g><polyline points="5.8,6.7 12,0.5 23.5,12 12,23.5 5.8,17.3"/></svg></a>
     </header>
     <main id="content"><slot /></main>
     <footer class="site-footer">
@@ -48,7 +48,17 @@ const { title, description } = Astro.props;
   .site-header { min-height: 5.5rem; border-bottom: 1px solid #39332a; }
   .identity { display: inline-flex; gap: .7rem; align-items: center; color: #ece6da; font-weight: 600; text-decoration: none; }
   .diamond { width: .68rem; height: .68rem; border: 1px solid #e6b84f; transform: rotate(45deg); }
-  .email, .site-footer a { padding: .55rem 0; font-size: .95rem; }
+  .site-footer a { padding: .55rem 0; font-size: .95rem; }
+  .contact { display: inline-flex; align-items: center; min-height: 2.75rem; color: #ece6da; font: 600 .75rem/1 'Geist Mono', monospace; letter-spacing: .14em; text-decoration: none; }
+  .contact .t { position: relative; z-index: 1; transition: color .15s; }
+  .contact svg { flex: none; width: 2.3rem; height: 2.3rem; margin-left: -1.39rem; overflow: visible; transition: filter .15s; }
+  .contact .cg { fill: #ba943e; transition: fill .15s; }
+  .contact svg polyline { fill: none; stroke: #ece6da; stroke-width: 1; stroke-linejoin: miter; vector-effect: non-scaling-stroke; transition: stroke .15s; }
+  .contact:hover .t, .contact:focus-visible .t { color: #e6b84f; }
+  .contact:hover .cg, .contact:focus-visible .cg { fill: #e6b84f; }
+  .contact:hover svg polyline, .contact:focus-visible svg polyline { stroke: #e6b84f; }
+  .contact:hover svg, .contact:focus-visible svg { filter: drop-shadow(0 0 .2rem rgba(230,184,79,.95)); }
+  .contact:focus-visible { outline: 2px solid #e6b84f; outline-offset: 3px; }
   main { width: min(100% - 3rem, 46rem); min-height: 65vh; margin: 0 auto; padding: clamp(3rem, 9vw, 7rem) 0; }
   h1, h2, h3 { color: #ece6da; line-height: 1.16; letter-spacing: -.035em; text-wrap: balance; }
   h1 { margin: 0 0 1.5rem; font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 600; }
