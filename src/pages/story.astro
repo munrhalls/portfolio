@@ -9,7 +9,7 @@ import PortfolioPage from '../layouts/PortfolioPage.astro';
   <span class="eyebrow">Story</span>
   <h1>I'm Jan Pilik. I design and build systems.</h1>
   <p class="lede">For more than 20 months, I've been building Sanglogium on my own, from product discovery through order handling.</p>
-  <p>One payment reached the shop twice. Following that concrete failure shaped what I focus on now: system design and careful verification across the whole flow.</p>
+  <p>One question I’m working on is what should happen when Stripe confirms a payment just as the customer returns to the shop. Both requests can try to create the same order. I’m designing and verifying how checkout handles that race.</p>
   <p class="links">
     <a href="/sanglogium/">Explore Sanglogium</a>
     <a href="/sanglogium/#checkout">Read about checkout</a>
@@ -18,7 +18,7 @@ import PortfolioPage from '../layouts/PortfolioPage.astro';
 
   <section class="study" aria-labelledby="journal-heading">
     <h2 id="journal-heading">Learning Journal</h2>
-    <p>I'm building the Learning Journal as a place to publish technical decisions and lessons, including what I learn through reading and the tools I make for publishing.</p>
+    <p>I’m designing a reading experience for my own articles and building the tools to publish them. The Learning Journal is where I’ll write about the decisions behind my projects.</p>
     <p><a href="https://journal.munrhalls.com/">Visit the Learning Journal</a></p>
   </section>
 
@@ -28,9 +28,7 @@ import PortfolioPage from '../layouts/PortfolioPage.astro';
     <button class="copy-email" type="button" hidden>Copy email</button>
     <p class="copy-status" role="status" aria-live="polite"></p>
   </section>
-</PortfolioPage>
-
-<style>
+  <style>
   .copy-email {
     min-height: 2.75rem;
     padding: .55rem .9rem;
@@ -46,7 +44,7 @@ import PortfolioPage from '../layouts/PortfolioPage.astro';
   .copy-status { margin-top: .75rem; }
 </style>
 
-<script>
+  <script>
   const button = document.querySelector<HTMLButtonElement>('.copy-email');
   const status = document.querySelector<HTMLElement>('.copy-status');
   if (button && status && navigator.clipboard?.writeText) {
@@ -60,4 +58,5 @@ import PortfolioPage from '../layouts/PortfolioPage.astro';
       }
     });
   }
-</script>
+  </script>
+</PortfolioPage>
