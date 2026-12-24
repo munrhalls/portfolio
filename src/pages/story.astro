@@ -1,10 +1,11 @@
 ---
 import PortfolioPage from '../layouts/PortfolioPage.astro';
+// TODO(jan): add LinkedIn, a CV (public/cv.pdf) and location / time zone / remote preference to #contact.
 ---
 
 <PortfolioPage
   title="Story and contact"
-  description="A little about Jan Pilik, the work behind Sanglogium, and ways to get in touch."
+  description="Jan Pilik, full-stack software engineer: the work behind Sanglogium, and how to reach me about a role."
 >
   <span class="eyebrow">Story</span>
   <h1>I'm Jan Pilik. I design and build systems.</h1>
@@ -24,9 +25,11 @@ import PortfolioPage from '../layouts/PortfolioPage.astro';
 
   <section id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Contact</h2>
+    <p>I’m looking for a full-stack or product engineering role. Email is the fastest way to reach me.</p>
     <p><a href="mailto:jan@sanglogium.com">jan@sanglogium.com</a></p>
     <button class="copy-email" type="button" hidden>Copy email</button>
     <p class="copy-status" role="status" aria-live="polite"></p>
+    <p class="links"><a href="https://github.com/munrhalls">GitHub profile</a><a href="https://github.com/munrhalls/sanglogium">Sanglogium source</a></p>
   </section>
   <style>
   .copy-email {

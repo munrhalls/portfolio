@@ -1,0 +1,10 @@
+// Cloudflare Worker that serves munrhalls.com (custom domains munrhalls.com + www are set on the Worker).
+// Deploy: see AGENTS.md. Unknown paths get dist/404.html with status 404.
+{
+  "name": "munrhalls",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

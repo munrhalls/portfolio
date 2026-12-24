@@ -9,7 +9,7 @@ Personal portfolio site. Astro 5, static output, deploys to munrhalls.com.
 - `npm run build` — static build to `dist/`
 - `npm run preview` — serve the production build
 - `npm run movie` — **update the landing movie to the latest take**: copies `/home/jan/work/movie/out/review.webm` over `public/movie.webm` (the one path the page uses). Run it, then commit `public/movie.webm`. Never re-record or edit the movie from this repo (that is the video-loop skill in `/home/jan/work/movie`). Manual on purpose, not a dev/build hook.
-- **Deploy** (manual, from `main` after the PR merges): `npm run build && /home/jan/work/projects/sanglogium/node_modules/.bin/wrangler deploy --name munrhalls --assets dist --compatibility-date 2026-12-15`. Uploads `dist/` to the Cloudflare Worker `munrhalls` (custom domains munrhalls.com + www persist). No git-triggered deploy: whatever is in `dist/` goes live, untracked pages included. Pages prefixed `_` (e.g. `src/pages/_test.astro`) are never built.
+- **Deploy** (manual, from `main` after the PR merges): `npm run build && /home/jan/work/projects/sanglogium/node_modules/.bin/wrangler deploy` (settings in `wrangler.jsonc`: Worker name, compatibility date, `dist/` assets, `404.html` for unknown paths). Uploads `dist/` to the Cloudflare Worker `munrhalls` (custom domains munrhalls.com + www persist). No git-triggered deploy: whatever is in `dist/` goes live, untracked pages included. Pages prefixed `_` (e.g. `src/pages/_test.astro`) are never built.
 
 ## Non-negotiable
 

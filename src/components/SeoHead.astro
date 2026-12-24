@@ -1,0 +1,43 @@
+---
+// Shared <head> metadata: title, description, canonical URL, link previews and icons.
+// The home page also carries a schema.org Person record for search engines.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://munrhalls.com');
+const path = Astro.url.pathname;
+const notFound = path.startsWith('/404');
+const canonical = new URL(path, site).href;
+const image = new URL('/og.png', site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Jan Pilik',
+  url: site.href,
+  jobTitle: 'Full-stack software engineer',
+  email: 'mailto:jan@sanglogium.com',
+  sameAs: ['https://github.com/munrhalls'],
+  knowsAbout: ['TypeScript', 'React', 'Next.js', 'Sanity', 'Stripe', 'E-commerce'],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#14120f" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jan Pilik" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Jan Pilik, full-stack software engineer. Built Sanglogium, a live e-commerce shop, end to end." />
+<meta name="twitter:card" content="summary_large_image" />
+{path === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}

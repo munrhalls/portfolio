@@ -4,7 +4,7 @@ import SearchStudy from '../components/SearchStudy.astro';
 import PaymentStudy from '../components/PaymentStudy.astro';
 
 const title = 'Sanglogium';
-const description = 'A high-end audio shop designed and built by Jan Pilik, from catalogue to checkout.';
+const description = 'A live high-end audio shop Jan Pilik designed and built end to end with TypeScript, Next.js, Sanity and Stripe.';
 ---
 
 <PortfolioPage title={title} description={description}>
@@ -17,6 +17,7 @@ const description = 'A high-end audio shop designed and built by Jan Pilik, from
       <a href="https://github.com/munrhalls/sanglogium">Source on GitHub</a>
       <a href="#case-studies">Case studies</a>
     </div>
+    <p class="stack"><span>Built with</span>TypeScript, Next.js 15, React 19, Sanity, Stripe, Turso, Zustand, nuqs, Tailwind CSS</p>
 
     <section id="features" aria-labelledby="features-title">
       <p class="eyebrow">Try them on the live shop</p>
@@ -64,4 +65,6 @@ const description = 'A high-end audio shop designed and built by Jan Pilik, from
   .cta .nd2 .kg { fill: currentColor; stroke: none; opacity: .55; font-family: 'Geist Mono', monospace; }
   .cta:hover, .cta:focus-visible { outline: 2px solid #e6b84f; outline-offset: 3px; filter: drop-shadow(0 0 .2rem rgba(230,184,79,.9)); }
   .hero-links { margin-top: .75rem; }
+  .stack { margin: 1.5rem 0 0; color: #a89f92; font: 500 .85rem/1.7 'Geist Mono', monospace; }
+  .stack span { display: block; color: #e6b84f; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
 </style>
