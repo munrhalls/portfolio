@@ -2,6 +2,16 @@
   <p class="eyebrow">Checkout · Case study</p>
   <h3>What if the payment succeeds but the receipt never loads?</h3>
   <p>I reserve stock and create the order in Turso before payment. If the browser misses the return from Stripe, a retry with the same checkout session can recover the original payment.</p>
+  <details class="example">
+    <summary>Walk through the test checkout</summary>
+    <ol>
+      <li><a href="https://www.sanglogium.com/products/headphones">Browse headphones</a>, add one available item and open the basket. Continue only if you see <strong>Test checkout</strong>.</li>
+      <li>Choose <strong>Fill empty fields with test details</strong>. Use the sample address, select shipping and check the total.</li>
+      <li>Use only the Stripe test card shown on the page. Never enter your own card details. If the test instructions are missing, stop.</li>
+      <li>After <strong>Test payment</strong>, compare the receipt with the total you reviewed. If the result is unclear, check the payment status before trying again.</li>
+    </ol>
+    <p>Stock and shipping rates can change. If the human check blocks you, <a href="https://github.com/munrhalls/sanglogium/actions/runs/52594549913">view the automated checkout run</a>.</p>
+  </details>
   <figure class="example" aria-label="Stripe webhook and Pay retry converge on one settlement step">
     <div class="race">
       <span class="source stripe">Stripe webhook</span><span class="source browser">Pay retry</span>
@@ -35,4 +45,7 @@
   .browser-arrow { grid-column: 2; grid-row: 2; }
   .arrow { color: #b66a00; font-size: 1.35rem; line-height: 1; }
   .race strong { grid-column: 1 / -1; grid-row: 3; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details li + li { margin-top: 0.6rem; }
+  details a { color: inherit; text-decoration: underline; }
 </style>
