@@ -1,21 +1,21 @@
 <article class="study" id="checkout">
   <p class="eyebrow">Checkout · Case study</p>
-  <h3>What if the payment succeeds but the page closes?</h3>
-  <p>I reserve stock and create the order in Turso before the customer pays. If the page closes after payment, the order already exists, so a later attempt finds it instead of starting over.</p>
+  <h3>What if the payment succeeds but the receipt never loads?</h3>
+  <p>I reserve stock and create the order in Turso before payment. If the browser misses the return from Stripe, a retry with the same checkout session can recover the original payment.</p>
   <figure class="example" aria-label="Stripe webhook and Pay retry converge on one settlement step">
     <div class="race">
       <span class="source stripe">Stripe webhook</span><span class="source browser">Pay retry</span>
       <span class="arrow stripe-arrow" aria-hidden="true">↘</span><span class="arrow browser-arrow" aria-hidden="true">↙</span>
       <strong>Check Stripe and settle the same order</strong>
     </div>
-    <figcaption>Both paths settle the same order.</figcaption>
+    <figcaption>The first successful check records the charge. Repeating it leaves one entry.</figcaption>
   </figure>
-  <p>Sanity displays stock. Turso holds orders, inventory and the ledger. A receipt reads Stripe independently, so showing a receipt never depends on settlement. Settlement is the only step that marks the order paid and writes the charge entry.</p>
-  <p>The tradeoff is that if a Stripe notification is missed, the order stays unsettled until the daily reconciliation runs.</p>
-  <p>Proof one simulates a lost session save before payment. The retry charged Eris PLN 259 + 23.10 = 282.10 once, leaving one payment, one paid order, one charge entry, a matched receipt, and available stock of 41 → 40.</p>
-  <p>Proof two simulates a lost redirect after payment. The retry finds the original payment before the webhook arrives and settles that same order.</p>
+  <p>Turso keeps the order, inventory and ledger. Sanity shows the storefront stock count. The receipt checks Stripe independently, so it can confirm payment while the order still awaits settlement.</p>
+  <p>If the webhook never arrives and the buyer leaves without retrying, the daily reconciliation can catch the missed payment.</p>
+  <p>In one test, saving the session fails before payment. Retrying the Eris purchase gives a matching receipt for PLN 282.10 including PLN 23.10 shipping. The database shows one paid order, one charge entry and 40 units available, down from 41.</p>
+  <p>In another test, payment succeeds but the browser misses the redirect. Retrying before the webhook arrives finds the same payment and settles the order.</p>
   <p class="note">The proofs use real libSQL with simulated services. A complete browser purchase is not verified yet.</p>
-  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/features/checkout/commands/syncOrder.ts">Order and stock transaction</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L498-L552">Concurrency and verification limits</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L175-L198">Collision test</a></p>
+  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/features/checkout/commands/syncOrder.ts">Settlement code</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L498-L552">Retry before payment</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L175-L198">Retry after payment</a></p>
 </article>
 
 <style>
