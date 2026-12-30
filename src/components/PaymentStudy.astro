@@ -1,19 +1,21 @@
 <article class="study" id="checkout">
   <p class="eyebrow">Checkout · Case study</p>
-  <h3>One payment, two chances to create an order</h3>
-  <p>After payment, Stripe’s notification and the customer’s browser return can reach checkout together. If both lookups find no order, checking first alone cannot protect stock from being updated twice.</p>
-  <figure class="example" aria-label="Two payment arrival paths converge on one order operation">
+  <h3>What if the payment succeeds but the page closes?</h3>
+  <p>I reserve stock and create the order in Turso before the customer pays. If the page closes after payment, the order already exists, so a later attempt finds it instead of starting over.</p>
+  <figure class="example" aria-label="Stripe webhook and Pay retry converge on one settlement step">
     <div class="race">
-      <span class="source stripe">Stripe notification</span><span class="source browser">Browser return</span>
+      <span class="source stripe">Stripe webhook</span><span class="source browser">Pay retry</span>
       <span class="arrow stripe-arrow" aria-hidden="true">↘</span><span class="arrow browser-arrow" aria-hidden="true">↙</span>
-      <strong>Create order + update stock</strong>
+      <strong>Check Stripe and settle the same order</strong>
     </div>
-    <figcaption>Both paths use the same payment identity.</figcaption>
+    <figcaption>Both paths settle the same order.</figcaption>
   </figure>
-  <p>The payment ID names the order, so both paths target the same record. Creating that order and updating stock happen in one Sanity transaction. Stock updates also check that the product revision has not changed since it was read.</p>
-  <p>The test pauses both requests before they write, then releases them together. It uses local stand-ins for Stripe and Sanity.</p>
-  <p class="note">Checkout is live. I’m still verifying the full flow against the real services.</p>
-  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/order/adapters/sanity/createOrderFromPayment.ts#L252-L319">Order and stock transaction</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/docs/features/checkout/proof-book.md#L134-L154">Concurrency and verification limits</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/tests/checkout/parity.test.ts#L118-L133">Collision test</a></p>
+  <p>Sanity displays stock. Turso holds orders, inventory and the ledger. A receipt reads Stripe independently, so showing a receipt never depends on settlement. Settlement is the only step that marks the order paid and writes the charge entry.</p>
+  <p>The tradeoff is that if a Stripe notification is missed, the order stays unsettled until the daily reconciliation runs.</p>
+  <p>Proof one simulates a lost session save before payment. The retry charged Eris PLN 259 + 23.10 = 282.10 once, leaving one payment, one paid order, one charge entry, a matched receipt, and available stock of 41 → 40.</p>
+  <p>Proof two simulates a lost redirect after payment. The retry finds the original payment before the webhook arrives and settles that same order.</p>
+  <p class="note">The proofs use real libSQL with simulated services. A complete browser purchase is not verified yet.</p>
+  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/features/checkout/commands/syncOrder.ts">Order and stock transaction</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L498-L552">Concurrency and verification limits</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L175-L198">Collision test</a></p>
 </article>
 
 <style>
