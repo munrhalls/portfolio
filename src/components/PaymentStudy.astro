@@ -1,19 +1,31 @@
 <article class="study" id="checkout">
   <p class="eyebrow">Checkout · Case study</p>
-  <h3>One payment, two chances to create an order</h3>
-  <p>After payment, Stripe’s notification and the customer’s browser return can reach checkout together. If both lookups find no order, checking first alone cannot protect stock from being updated twice.</p>
-  <figure class="example" aria-label="Two payment arrival paths converge on one order operation">
+  <h3>What if the payment succeeds but the receipt never loads?</h3>
+  <p>I reserve stock and create the order in Turso before payment. If the browser misses the return from Stripe, a retry with the same checkout session can recover the original payment.</p>
+  <details class="example">
+    <summary>Walk through the test checkout</summary>
+    <ol>
+      <li><a href="https://www.sanglogium.com/products/headphones">Browse headphones</a>, add one available item and open the basket. Continue only if you see <strong>Test checkout</strong>.</li>
+      <li>Choose <strong>Fill empty fields with test details</strong>. Use the sample address, select shipping and check the total.</li>
+      <li>Use only the Stripe test card shown on the page. Never enter your own card details. If the test instructions are missing, stop.</li>
+      <li>After <strong>Test payment</strong>, compare the receipt with the total you reviewed. If the result is unclear, check the payment status before trying again.</li>
+    </ol>
+    <p>Stock and shipping rates can change. If the human check blocks you, <a href="https://github.com/munrhalls/sanglogium/actions/runs/52594549913">view the automated checkout run</a>.</p>
+  </details>
+  <figure class="example" aria-label="Stripe webhook and Pay retry converge on one settlement step">
     <div class="race">
-      <span class="source stripe">Stripe notification</span><span class="source browser">Browser return</span>
+      <span class="source stripe">Stripe webhook</span><span class="source browser">Pay retry</span>
       <span class="arrow stripe-arrow" aria-hidden="true">↘</span><span class="arrow browser-arrow" aria-hidden="true">↙</span>
-      <strong>Create order + update stock</strong>
+      <strong>Check Stripe and settle the same order</strong>
     </div>
-    <figcaption>Both paths use the same payment identity.</figcaption>
+    <figcaption>The first successful check records the charge. Repeating it leaves one entry.</figcaption>
   </figure>
-  <p>The payment ID names the order, so both paths target the same record. Creating that order and updating stock happen in one Sanity transaction. Stock updates also check that the product revision has not changed since it was read.</p>
-  <p>The test pauses both requests before they write, then releases them together. It uses local stand-ins for Stripe and Sanity.</p>
-  <p class="note">Checkout is live. I’m still verifying the full flow against the real services.</p>
-  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/order/adapters/sanity/createOrderFromPayment.ts#L252-L319">Order and stock transaction</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/docs/features/checkout/proof-book.md#L134-L154">Concurrency and verification limits</a><a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/tests/checkout/parity.test.ts#L118-L133">Collision test</a></p>
+  <p>Turso keeps the order, inventory and ledger. Sanity shows the storefront stock count. The receipt checks Stripe independently, so it can confirm payment while the order still awaits settlement.</p>
+  <p>If the webhook never arrives and the buyer leaves without retrying, the daily reconciliation can catch the missed payment.</p>
+  <p>In one test, saving the session fails before payment. Retrying the Eris purchase gives a matching receipt for PLN 282.10 including PLN 23.10 shipping. The database shows one paid order, one charge entry and 40 units available, down from 41.</p>
+  <p>In another test, payment succeeds but the browser misses the redirect. Retrying before the webhook arrives finds the same payment and settles the order.</p>
+  <p class="note">The proofs use real libSQL with simulated services. A complete browser purchase is not verified yet.</p>
+  <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/features/checkout/commands/syncOrder.ts">Settlement code</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L498-L552">Retry before payment</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L175-L198">Retry after payment</a></p>
 </article>
 
 <style>
@@ -33,4 +45,7 @@
   .browser-arrow { grid-column: 2; grid-row: 2; }
   .arrow { color: #b66a00; font-size: 1.35rem; line-height: 1; }
   .race strong { grid-column: 1 / -1; grid-row: 3; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details li + li { margin-top: 0.6rem; }
+  details a { color: inherit; text-decoration: underline; }
 </style>
