@@ -1,20 +1,19 @@
 <article class="study" id="search">
   <p class="eyebrow">Search · Case study</p>
-  <h3>When ear pads outrank headphones</h3>
-  <p>A shopper typing HD800S might want the headphones or a replacement part. I need to find both and decide which comes first.</p>
+  <h3>Why could ear pads outrank the headphones?</h3>
+  <p>On 18 December 2026, I searched for <code>HD800S</code>. Dekoni replacement pads appeared above the Sennheiser headphones. Both titles named the same model. Here’s how the old rule treated the two spellings.</p>
   <figure class="example">
     <ol>
-      <li><strong>Dekoni ear pads for … <code>HD800S</code></strong></li>
-      <li><strong>Sennheiser <code>HD 800S</code> headphones</strong></li>
+      <li>Ear pads for <code>HD800S</code> matched at the start of a word.</li>
+      <li>Sennheiser <code>HD 800S</code> needed the spaces removed to match the full query.</li>
     </ol>
-    <figcaption>Observed 18 December 2026 · query HD800S · live results can change</figcaption>
+    <figcaption>The old scorer gave the first spelling a higher word score. The preference for headphones only applied within a rank.</figcaption>
   </figure>
-  <p>I use one scorer for suggestions and full results. A word starting with “amp” scores above “amp” inside “Campfire”. Removing spaces helps with model numbers, and accessory names can contain the full model too. Category preference breaks close ties but cannot overcome a stronger match tier. I can’t tell which rule produced this live result.</p>
-  <p>R6 tests spacing variations of full product names to see whether they find the same product.</p>
+  <p>I changed the rule shared by suggestions and search results. Starting at each word, the scorer also reads across spaces and punctuation. Now both spellings qualify for the same word match, and a search for <code>amp</code> still ranks “Headphone Amp” above “Campfire”.</p>
+  <p>I kept compatible parts in the results. Anyone looking for the headphones alone can narrow the search by category.</p>
   <div class="links">
     <a href="https://www.sanglogium.com/search?q=HD800S">Try HD800S</a>
-    <a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/features/product-search/core/rules/searchScoring.ts#L84-L138">Ranking code</a>
-    <a href="https://github.com/munrhalls/sanglogium/blob/55e33208f011cf16993c4a93c3513458e3a9af08/tests/product-search/recall.test.ts#L1-L18">Search test cases</a>
+    <a href="https://www.sanglogium.com/search?q=HD800S&amp;cat=headphones">Headphones only</a>
+    <a href="https://github.com/munrhalls/sanglogium/commit/b00a4e0770ddb1ff116c0eee4cf94285220d4021">See the scoring change</a>
   </div>
-  <p class="note">Next check: model-only queries against compatible accessories.</p>
 </article>
