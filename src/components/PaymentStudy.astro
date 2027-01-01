@@ -10,7 +10,7 @@
       <li>Use only the Stripe test card shown on the page. Never enter your own card details. If the test instructions are missing, stop.</li>
       <li>After <strong>Test payment</strong>, compare the receipt with the total you reviewed. If the result is unclear, check the payment status before trying again.</li>
     </ol>
-    <p>Stock and shipping rates can change. If the human check blocks you, <a href="https://github.com/munrhalls/sanglogium/actions/runs/52594549913">view the automated checkout run</a>.</p>
+    <p>Stock and shipping rates can change. If the human check blocks you, <a href="https://github.com/munrhalls/sanglogium/actions/workflows/checkout-proof.yml">view the automated checkout runs</a>.</p>
   </details>
   <figure class="example" aria-label="Stripe webhook and Pay retry converge on one settlement step">
     <div class="race">
@@ -22,9 +22,9 @@
   </figure>
   <p>Turso keeps the order, inventory and ledger. Sanity shows the storefront stock count. The receipt checks Stripe independently, so it can confirm payment while the order still awaits settlement.</p>
   <p>If the webhook never arrives and the buyer leaves without retrying, the daily reconciliation can catch the missed payment.</p>
-  <p>In one test, saving the session fails before payment. Retrying the Eris purchase gives a matching receipt for PLN 282.10 including PLN 23.10 shipping. The database shows one paid order, one charge entry and 40 units available, down from 41.</p>
+  <p>In a separate automated test using libSQL and simulated services, saving the session fails before payment. Retrying the Eris purchase gives a matching receipt for PLN 282.10 including PLN 23.10 shipping. The database shows one paid order, one charge entry and 40 units available, down from 41.</p>
   <p>In another test, payment succeeds but the browser misses the redirect. Retrying before the webhook arrives finds the same payment and settles the order.</p>
-  <p class="note">The proofs use real libSQL with simulated services. A complete browser purchase is not verified yet.</p>
+  <p class="note">On 30 December 2026, a browser purchase on a local Cloudflare Worker used Stripe test mode, the live database and a live courier quote. The page, order, ledger and Stripe agreed on PLN 283.33 (259.00 plus 24.33 shipping). Stock fell from 41 to 40. This run used Cloudflare test keys, so the public human check remains unverified.</p>
   <p class="links"><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/features/checkout/commands/syncOrder.ts">Settlement code</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L498-L552">Retry before payment</a><a href="https://github.com/munrhalls/sanglogium/blob/d1e2a13bf0c6265e2c5b423e71ffeefc40d48718/tests/checkout/wiring.test.ts#L175-L198">Retry after payment</a></p>
 </article>
 
